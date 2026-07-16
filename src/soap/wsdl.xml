@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions 
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:tns="http://messenger-proxy/soap"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://messenger-proxy/soap">
+
+    <types>
+        <xsd:schema targetNamespace="http://messenger-proxy/soap">
+            <xsd:element name="storeMessageRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="senderId" type="xsd:int"/>
+                        <xsd:element name="receiverId" type="xsd:int"/>
+                        <xsd:element name="content" type="xsd:string"/>
+                        <xsd:element name="timestamp" type="xsd:dateTime"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            
+            <xsd:element name="storeMessageResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="status" type="xsd:string"/>
+                        <xsd:element name="archiveId" type="xsd:string" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+    </types>
+
+    <message name="storeMessageRequest">
+        <part name="parameters" element="tns:storeMessageRequest"/>
+    </message>
+    
+    <message name="storeMessageResponse">
+        <part name="parameters" element="tns:storeMessageResponse"/>
+    </message>
+
+    <portType name="MessengerPortType">
+        <operation name="storeMessage">
+            <input message="tns:storeMessageRequest"/>
+            <output message="tns:storeMessageResponse"/>
+        </operation>
+    </portType>
+
+    <binding name="MessengerBinding" type="tns:MessengerPortType">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+        <operation name="storeMessage">
+            <soap:operation soapAction="storeMessage"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+    </binding>
+
+    <service name="MessengerService">
+        <port name="MessengerPort" binding="tns:MessengerBinding">
+            <soap:address location="http://localhost:8080/soap"/>
+        </port>
+    </service>
+
+</definitions>
